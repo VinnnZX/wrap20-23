@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>HERVIN & RENATA: WHATSAPP WRAPPED 2020–2023</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -135,32 +135,41 @@
       -webkit-user-select: none;
       user-select: none;
     }
+
+    /* Dukungan tinggi layar penuh & safe-area di browser HP (Chrome/Safari/In-App) */
+    .wa-mobile-viewport {
+      height: 100vh;
+      height: 100svh;
+      height: 100dvh;
+    }
+
+    .wa-footer-safe {
+      padding-bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    }
   </style>
 </head>
-<body class="bg-[#060C10] text-[#E9EDEF] min-h-screen w-full flex flex-col items-center justify-center overflow-hidden p-0 sm:p-4 md:p-6">
+<body class="bg-[#060C10] text-[#E9EDEF] min-h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden p-0 sm:p-4 md:p-6">
 
   <!-- Ambient Emerald Glow di layar desktop -->
   <div class="fixed inset-0 pointer-events-none opacity-25 blur-3xl bg-[radial-gradient(circle_at_center,#00A884_0%,#0B141A_65%)]"></div>
 
   <!-- Container Utama Aplikasi WhatsApp Wrapped -->
-  <main class="relative z-10 w-full h-[100dvh] sm:h-[88vh] sm:max-h-[830px] sm:max-w-[445px] flex flex-col">
+  <main class="relative z-10 w-full wa-mobile-viewport sm:h-[88vh] sm:max-h-[830px] sm:max-w-[445px] flex flex-col">
 
     <!-- Bingkai Layar WhatsApp -->
     <div id="wa-shell" class="relative w-full h-full sm:rounded-[30px] overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,0,0,0.9)] border-0 sm:border sm:border-[#2A3942] flex flex-col justify-between bg-[#0B141A] wa-doodle-pattern">
 
       <!-- HEADER WHATSAPP STATUS + KONTAK REALISTIS -->
-      <header class="relative z-30 bg-[#111B21]/95 backdrop-blur-md border-b border-[#222D34] pt-3 px-3.5 pb-2.5 shadow-md">
-        <!-- Segmented Progress Bars WhatsApp Status (7 Slides) -->
-        <div id="progress-container" class="grid grid-cols-7 gap-1.5 mb-2.5">
-          <!-- Dirender via JS -->
-        </div>
+      <header class="relative z-30 shrink-0 bg-[#111B21]/95 backdrop-blur-md border-b border-[#222D34] pt-2.5 sm:pt-3 px-3 sm:px-3.5 pb-2 sm:pb-2.5 shadow-md">
+        <!-- Progress Bar 7 Segment (WhatsApp Status Style) -->
+        <div id="progress-container" class="grid grid-cols-7 gap-1.5 mb-2.5"></div>
 
-        <!-- Bar Profil Kontak WhatsApp -->
+        <!-- Bar Kontak WhatsApp -->
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <!-- Avatar Ganda Hervin & Renata dengan Ring Status Hijau -->
+            <!-- Avatar H&R dengan Status Ring Hijau WhatsApp -->
             <div class="relative shrink-0">
-              <div class="w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-[#00A884] to-[#25D366]">
+              <div class="w-9 h-9 rounded-full p-[2px] bg-gradient-to-tr from-[#00A884] to-[#25D366]">
                 <div class="w-full h-full rounded-full bg-[#202C33] flex items-center justify-center text-xs font-extrabold text-[#E9EDEF] border border-[#111B21]">
                   H<span class="text-[#25D366] mx-[1px]">&amp;</span>R
                 </div>
@@ -250,29 +259,29 @@
       <!-- AREA CHAT / KONTEN SLIDE UTAMA -->
       <section
         id="slide-content"
-        class="relative z-20 flex-1 overflow-y-auto wa-scroll px-3.5 sm:px-4 py-3 flex flex-col justify-between"
+        class="relative z-20 flex-1 min-h-0 overflow-y-auto wa-scroll px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col justify-between"
       >
         <!-- Konten dirender dinamis oleh JavaScript -->
       </section>
 
       <!-- FOOTER NAVIGASI WHATSAPP INPUT-BAR STYLE -->
-      <footer class="relative z-30 bg-[#111B21]/95 backdrop-blur-md border-t border-[#222D34] px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+      <footer class="relative z-30 shrink-0 bg-[#111B21]/95 backdrop-blur-md border-t border-[#222D34] px-3 sm:px-3.5 pt-2 wa-footer-safe flex items-center justify-between gap-2">
         <button
           id="btn-prev"
           type="button"
-          class="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[#202C33] hover:bg-[#2A3942] active:scale-95 border border-[#2A3942] text-xs font-bold text-[#E9EDEF] transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+          class="shrink-0 flex items-center justify-center gap-1 sm:gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#202C33] hover:bg-[#2A3942] active:scale-95 border border-[#2A3942] text-[11.5px] sm:text-xs font-bold text-[#E9EDEF] transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
         >
           <i class="fa-solid fa-chevron-left text-[10px]"></i>
           <span>Kembali</span>
         </button>
 
         <!-- Indikator Titik Halaman -->
-        <div id="footer-dots" class="flex items-center gap-1.5"></div>
+        <div id="footer-dots" class="flex items-center justify-center gap-1 sm:gap-1.5 min-w-0"></div>
 
         <button
           id="btn-next"
           type="button"
-          class="flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#00A884] hover:bg-[#06cf9c] active:scale-95 text-[#0B141A] shadow-md shadow-[#00A884]/25 text-xs font-extrabold transition cursor-pointer"
+          class="shrink-0 flex items-center justify-center gap-1 sm:gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-[#00A884] hover:bg-[#06cf9c] active:scale-95 text-[#0B141A] shadow-md shadow-[#00A884]/25 text-[11.5px] sm:text-xs font-extrabold transition cursor-pointer"
         >
           <span id="btn-next-label">Lanjut</span>
           <i id="btn-next-icon" class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -1467,7 +1476,93 @@
           <!-- Notifikasi status penyimpanan gambar -->
           <p id="save-wrap-feedback" class="hidden text-center text-[11px] font-semibold text-[#25D366] bg-[#111B21]/90 border border-[#25D366]/30 rounded-xl py-1.5 px-3"></p>
         </div>
+
+        <!-- Modal Pratinjau Gambar PNG (Fallback ramah HP untuk Simpan ke Galeri) -->
+        <div id="wrap-preview-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+          <div class="w-full max-w-[380px] bg-[#111B21] border border-[#2A3942] rounded-3xl p-3.5 shadow-2xl space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-[#25D366] flex items-center gap-1.5">
+                <i class="fa-solid fa-image"></i>
+                <span>Kartu Siap Disimpan</span>
+              </span>
+              <button
+                type="button"
+                onclick="closeWrapPreviewModal()"
+                aria-label="Tutup Pratinjau"
+                class="w-7 h-7 rounded-full bg-[#202C33] hover:bg-[#2A3942] text-[#E9EDEF] flex items-center justify-center text-xs cursor-pointer"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-[#2A3942] bg-[#0B141A] max-h-[58vh] flex items-center justify-center">
+              <img id="wrap-preview-img" src="" alt="Hasil WhatsApp Wrapped" class="w-full h-auto max-h-[58vh] object-contain" />
+            </div>
+
+            <p class="text-[11px] text-center text-[#8696A0] leading-snug">
+              Tekan &amp; tahan gambar di atas lalu pilih <strong class="text-[#E9EDEF]">“Simpan Gambar / Download”</strong> untuk masuk ke Galeri HP.
+            </p>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                id="btn-modal-share"
+                type="button"
+                onclick="shareCachedWrapImage()"
+                class="py-2 px-3 rounded-full bg-[#00A884] hover:bg-[#06cf9c] text-[#0B141A] font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Simpan / Bagikan</span>
+              </button>
+              <a
+                id="btn-modal-download"
+                href="#"
+                download="hervin-renata-whatsapp-wrapped.png"
+                class="py-2 px-3 rounded-full bg-[#202C33] hover:bg-[#2A3942] border border-[#2A3942] text-[#E9EDEF] font-extrabold text-xs flex items-center justify-center gap-1.5 text-center"
+              >
+                <i class="fa-solid fa-download"></i>
+                <span>Unduh File</span>
+              </a>
+            </div>
+          </div>
+        </div>
       `;
+    }
+
+    let lastGeneratedWrapBlob = null;
+    let lastGeneratedWrapUrl = null;
+    let lastGeneratedWrapFilename = "hervin-renata-whatsapp-wrapped.png";
+
+    function closeWrapPreviewModal() {
+      const modal = document.getElementById("wrap-preview-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function openWrapPreviewModal(blobUrl, filename) {
+      const modal = document.getElementById("wrap-preview-modal");
+      const imgEl = document.getElementById("wrap-preview-img");
+      const dlLink = document.getElementById("btn-modal-download");
+      if (imgEl) imgEl.src = blobUrl;
+      if (dlLink) {
+        dlLink.href = blobUrl;
+        dlLink.setAttribute("download", filename);
+      }
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    async function shareCachedWrapImage() {
+      if (!lastGeneratedWrapBlob) return;
+      try {
+        const file = new File([lastGeneratedWrapBlob], lastGeneratedWrapFilename, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "Hervin & Renata: WhatsApp Wrapped 2020–2023",
+            text: "Hasil WhatsApp Wrapped Hervin & Renata (2020–2023)"
+          });
+        }
+      } catch (err) {
+        // Pengguna membatalkan dialog share
+      }
     }
 
     function selectWallpaper(key) {
@@ -1511,9 +1606,9 @@
     }
 
     /**
-     * Merender hasil Wrap ke kanvas 1080x1440 (3:4 Story/Wrap) & mengunduhnya sebagai PNG
+     * Merender hasil Wrap ke kanvas 1080x1440 (3:4 Story/Wrap) & menyimpannya di HP/Desktop
      */
-    function saveWrapSummaryImage() {
+    async function saveWrapSummaryImage() {
       const btnSave = document.getElementById("btn-save-wrap-image");
       const iconSave = document.getElementById("icon-save-wrap");
       const labelSave = document.getElementById("label-save-wrap");
@@ -1532,7 +1627,7 @@
       try {
         if (btnSave) btnSave.disabled = true;
         if (iconSave) iconSave.className = "fa-solid fa-spinner fa-spin";
-        if (labelSave) labelSave.textContent = "Menyimpan...";
+        if (labelSave) labelSave.textContent = "Memproses...";
 
         const canvas = document.createElement("canvas");
         canvas.width = 1080;
@@ -1921,15 +2016,65 @@
         ctx.font = '800 16.5px "Plus Jakarta Sans", sans-serif';
         ctx.fillText("HERVIN & RENATA WRAPPED", innerX + innerW - 252, footY);
 
-        const dataUrl = canvas.toDataURL("image/png");
-        const link = document.createElement("a");
-        link.href = dataUrl;
-        link.download = `hervin-renata-whatsapp-wrapped-${selectedWallpaper}.png`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        const filename = `hervin-renata-whatsapp-wrapped-${selectedWallpaper}.png`;
+        lastGeneratedWrapFilename = filename;
 
-        showFeedback("Gambar hasil Wrap (edisi mewah & elegan) berhasil disimpan!");
+        // Konversi canvas ke Blob PNG (jauh lebih stabil di browser HP daripada dataURL panjang)
+        const blob = await new Promise((resolve) => {
+          canvas.toBlob((b) => resolve(b), "image/png", 1.0);
+        });
+
+        if (!blob) throw new Error("Gagal mengonversi gambar PNG");
+
+        if (lastGeneratedWrapUrl) {
+          URL.revokeObjectURL(lastGeneratedWrapUrl);
+        }
+        const blobUrl = URL.createObjectURL(blob);
+        lastGeneratedWrapBlob = blob;
+        lastGeneratedWrapUrl = blobUrl;
+
+        const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+        const pngFile = new File([blob], filename, { type: "image/png" });
+        const canNativeFileShare =
+          isMobileDevice &&
+          typeof navigator.share === "function" &&
+          typeof navigator.canShare === "function" &&
+          navigator.canShare({ files: [pngFile] });
+
+        if (canNativeFileShare) {
+          try {
+            await navigator.share({
+              files: [pngFile],
+              title: "Hervin & Renata: WhatsApp Wrapped 2020–2023",
+              text: "Hasil WhatsApp Wrapped 2020–2023"
+            });
+            showFeedback("Pilih 'Simpan Gambar / Save Image' di menu HP untuk masuk ke Galeri!");
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === "AbortError") {
+              showFeedback("Berbagi dibatalkan. Kartu juga tersedia di pratinjau.");
+            } else {
+              openWrapPreviewModal(blobUrl, filename);
+              showFeedback("Tekan & tahan gambar di pratinjau untuk menyimpan ke Galeri HP.");
+            }
+          }
+        } else {
+          // Trigger unduhan standar via Blob URL
+          const link = document.createElement("a");
+          link.href = blobUrl;
+          link.download = filename;
+          link.rel = "noopener";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          if (isMobileDevice) {
+            // Tampilkan juga pratinjau gambar agar user iOS/in-app browser bisa tekan-tahan untuk simpan ke Galeri
+            openWrapPreviewModal(blobUrl, filename);
+            showFeedback("Jika belum masuk Galeri, tekan & tahan gambar pratinjau lalu pilih Simpan Gambar.");
+          } else {
+            showFeedback("Gambar hasil Wrap (edisi mewah & elegan) berhasil disimpan!");
+          }
+        }
       } catch (err) {
         showFeedback("Gagal membuat gambar Wrap. Silakan coba lagi.", true);
       } finally {
